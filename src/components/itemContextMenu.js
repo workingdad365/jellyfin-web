@@ -232,6 +232,14 @@ export async function getCommands(options) {
         }
     }
 
+    if (itemHelper.canRefreshMetadata(item, user)) {
+        commands.push({
+            name: globalize.translate('RefreshImages'),
+            id: 'refreshimages',
+            icon: 'photo_library'
+        });
+    }
+
     const canEdit = itemHelper.canEdit(user, item);
     if (canEdit && options.edit !== false && item.Type !== 'SeriesTimer') {
         const text = (item.Type === 'Timer' || item.Type === 'SeriesTimer') ? globalize.translate('Edit') : globalize.translate('EditMetadata');
@@ -303,11 +311,6 @@ export async function getCommands(options) {
             name: globalize.translate('RefreshMetadata'),
             id: 'refresh',
             icon: 'refresh'
-        });
-        commands.push({
-            name: globalize.translate('RefreshImages'),
-            id: 'refreshimages',
-            icon: 'photo_library'
         });
     }
 
