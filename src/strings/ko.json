@@ -675,6 +675,8 @@
     "RememberMe": "로그인 상태 유지",
     "ReleaseDate": "출시일",
     "RefreshMetadata": "메타데이터 새로 고침",
+    "RefreshImages": "이미지 새로 고침",
+    "RefreshImagesFailed": "이미지 새로 고침을 요청하지 못했습니다.",
     "Recordings": "녹화",
     "Quality": "퀄리티",
     "Programs": "프로그램",

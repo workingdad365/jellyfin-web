@@ -304,6 +304,11 @@ export async function getCommands(options) {
             id: 'refresh',
             icon: 'refresh'
         });
+        commands.push({
+            name: globalize.translate('RefreshImages'),
+            id: 'refreshimages',
+            icon: 'photo_library'
+        });
     }
 
     // Only show playlist edit actions if the user can modify the playlist
@@ -540,6 +545,22 @@ function executeCommand(item, id, options) {
             case 'refresh':
                 refresh(apiClient, item);
                 getResolveFunction(resolve, id)();
+                break;
+            case 'refreshimages':
+                apiClient.refreshItem(itemId, {
+                    Recursive: true,
+                    ImageRefreshMode: 'FullRefresh',
+                    MetadataRefreshMode: 'FullRefresh',
+                    ReplaceAllImages: true,
+                    RegenerateTrickplay: false,
+                    ReplaceAllMetadata: true
+                }).then(() => {
+                    toast(globalize.translate('RefreshQueued'));
+                    getResolveFunction(resolve, id)();
+                }).catch(error => {
+                    toast(globalize.translate('RefreshImagesFailed'));
+                    reject(error);
+                });
                 break;
             case 'open':
                 appRouter.showItem(item);

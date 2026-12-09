@@ -1537,6 +1537,8 @@
     "RecordSeries": "Record series",
     "Refresh": "Refresh",
     "RefreshDialogHelp": "Metadata is refreshed based on settings and internet services that are enabled in the Dashboard.",
+    "RefreshImages": "Refresh images",
+    "RefreshImagesFailed": "Could not queue the image refresh.",
     "RefreshMetadata": "Refresh metadata",
     "RefreshQueued": "Refresh queued.",
     "Regional" : "Regional",

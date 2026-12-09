@@ -119,6 +119,14 @@ pwsh -File C:\jellyfin\abyss\manage.ps1 -Action Uninstall
 - 자동 생성 이미지에 제목이 포함된 TV쇼 미완결은 대상에서 제외한다. 제목은 클릭을 가로채지 않으며, 데스크톱, 모바일, 웹 TV 레이아웃에 같은 규칙을 적용한다.
 - 적용 및 재적용은 위 Abyss 설치 관리 명령을 사용한다.
 
+## 8. 이미지 새로 고침 바로가기
+
+- 작품의 우클릭 메뉴와 더 보기 메뉴에 `이미지 새로 고침`을 추가했다. 기존 메타데이터 새로 고침과 같은 관리자 권한 및 항목 표시 조건을 적용한다.
+- 클릭하면 추가 대화상자 없이 `모든 메타데이터 교체 + 현재 이미지 교체`에 해당하는 새로 고침을 요청한다. 메타데이터와 이미지에 `FullRefresh`, `ReplaceAllMetadata=true`, `ReplaceAllImages=true`를 적용하며 트릭플레이 재생성은 요청하지 않는다.
+- 서버가 요청을 수락하면 기존 새로 고침 대기 알림을 표시한다. 요청 실패 시 실패 알림을 표시하며, 실제 수집은 서버에서 비동기로 진행한다.
+
+관련 파일: [src/components/itemContextMenu.js](src/components/itemContextMenu.js), [src/strings/ko.json](src/strings/ko.json), [src/strings/en-us.json](src/strings/en-us.json).
+
 ## 주요 커스텀 커밋
 
 | 커밋 | 변경 내용 |
