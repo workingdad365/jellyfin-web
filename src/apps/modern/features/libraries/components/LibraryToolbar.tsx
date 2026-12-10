@@ -156,7 +156,9 @@ const LibraryToolbar: FC = () => {
                     <Stack
                         direction='row'
                         spacing={1}
+                        useFlexGap
                         sx={{
+                            flexWrap: 'wrap',
                             justifyContent: {
                                 xs: 'auto',
                                 sm: 'flex-end'

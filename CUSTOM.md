@@ -127,6 +127,16 @@ pwsh -File C:\jellyfin\abyss\manage.ps1 -Action Uninstall
 
 관련 파일: [src/components/itemContextMenu.js](src/components/itemContextMenu.js), [src/strings/ko.json](src/strings/ko.json), [src/strings/en-us.json](src/strings/en-us.json).
 
+## 9. 라이브러리 페이지 번호 이동
+
+- 기본 화면 모드(`자동`)의 라이브러리 툴바에서 이전/다음 버튼 사이에 `현재 페이지 / 전체 페이지` 입력칸을 추가했다. 영화, TV쇼 등 페이징을 사용하는 모든 라이브러리 화면에 같은 컴포넌트가 적용된다.
+- 페이지 번호를 입력하고 Enter를 누르거나 입력칸을 벗어나면 해당 페이지로 이동한다. 페이지 크기는 사용자 설정의 `라이브러리 페이지 크기`를 따른다.
+- 숫자만 입력되며 범위를 벗어난 번호는 첫 페이지 또는 마지막 페이지로 보정한다. 빈 값이면 현재 페이지로 되돌린다.
+- 툴바 버튼 줄에 줄바꿈을 허용했다. 한 줄에 들어가는 화면은 기존 배치를 유지하고, 폭이 좁은 모바일 화면에서는 페이지 이동 영역이 다음 줄 오른쪽에 표시된다.
+- 표시 모드에서 `데스크탑 (레거시)`, `모바일 (레거시)`, `TV`를 선택한 레거시 화면은 별도 구현이므로 변경하지 않았다.
+
+관련 파일: [src/apps/modern/features/libraries/components/Pagination.tsx](src/apps/modern/features/libraries/components/Pagination.tsx), [src/apps/modern/features/libraries/components/LibraryToolbar.tsx](src/apps/modern/features/libraries/components/LibraryToolbar.tsx), [src/apps/modern/features/libraries/utils/pagination.ts](src/apps/modern/features/libraries/utils/pagination.ts), [src/apps/modern/features/libraries/utils/pagination.test.ts](src/apps/modern/features/libraries/utils/pagination.test.ts), [src/strings/ko.json](src/strings/ko.json), [src/strings/en-us.json](src/strings/en-us.json).
+
 ## 주요 커스텀 커밋
 
 | 커밋 | 변경 내용 |
