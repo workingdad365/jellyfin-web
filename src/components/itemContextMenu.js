@@ -24,6 +24,10 @@ const DOWNLOAD_ALL_TYPES = [
     BaseItemKind.Series
 ];
 
+/** Polling interval and limit used to detect when a queued image refresh has been saved. */
+const IMAGE_REFRESH_POLL_INTERVAL = 2000;
+const IMAGE_REFRESH_TIMEOUT = 120000;
+
 function getDeleteLabel(type) {
     switch (type) {
         case BaseItemKind.Series:
@@ -550,16 +554,8 @@ function executeCommand(item, id, options) {
                 getResolveFunction(resolve, id)();
                 break;
             case 'refreshimages':
-                apiClient.refreshItem(itemId, {
-                    Recursive: true,
-                    ImageRefreshMode: 'FullRefresh',
-                    MetadataRefreshMode: 'FullRefresh',
-                    ReplaceAllImages: true,
-                    RegenerateTrickplay: false,
-                    ReplaceAllMetadata: true
-                }).then(() => {
-                    toast(globalize.translate('RefreshQueued'));
-                    getResolveFunction(resolve, id)();
+                refreshImages(apiClient, options.user.Id, itemId).then(updated => {
+                    getResolveFunction(resolve, id, updated)();
                 }).catch(error => {
                     toast(globalize.translate('RefreshImagesFailed'));
                     reject(error);
@@ -781,6 +777,46 @@ function refresh(apiClient, item) {
             mode: item.Type === 'CollectionFolder' ? 'scan' : null
         }).show();
     });
+}
+
+function getItemEtag(apiClient, userId, itemId) {
+    return apiClient.getItems(userId, {
+        Ids: itemId,
+        Fields: 'Etag',
+        EnableImages: false,
+        EnableUserData: false
+    }).then(result => result.Items?.[0]?.Etag);
+}
+
+// The Etag changes when the server saves the refreshed item together with its new images
+async function waitForItemSave(apiClient, userId, itemId, etag) {
+    for (let elapsed = 0; elapsed < IMAGE_REFRESH_TIMEOUT; elapsed += IMAGE_REFRESH_POLL_INTERVAL) {
+        await new Promise(resolve => setTimeout(resolve, IMAGE_REFRESH_POLL_INTERVAL));
+
+        try {
+            if (await getItemEtag(apiClient, userId, itemId) !== etag) return true;
+        } catch {
+            // A failed check is retried until the timeout
+        }
+    }
+
+    return false;
+}
+
+async function refreshImages(apiClient, userId, itemId) {
+    const etag = await getItemEtag(apiClient, userId, itemId).catch(() => undefined);
+
+    await apiClient.refreshItem(itemId, {
+        Recursive: true,
+        ImageRefreshMode: 'FullRefresh',
+        MetadataRefreshMode: 'FullRefresh',
+        ReplaceAllImages: true,
+        RegenerateTrickplay: false,
+        ReplaceAllMetadata: true
+    });
+    toast(globalize.translate('RefreshQueued'));
+
+    return etag !== undefined && waitForItemSave(apiClient, userId, itemId, etag);
 }
 
 export async function show(options) {
